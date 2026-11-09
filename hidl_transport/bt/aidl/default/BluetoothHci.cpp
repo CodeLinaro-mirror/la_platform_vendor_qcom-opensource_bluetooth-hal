@@ -97,10 +97,7 @@ void OnDeath(void* cookie) {
   death_recipient->serviceDied();
 }
 
-BluetoothHci::BluetoothHci()
-{
-  BluetoothHci(BLUETOOTH_SLOT_0);
-}
+BluetoothHci::BluetoothHci() : BluetoothHci(BLUETOOTH_SLOT_0) {}
 
 BluetoothHci::BluetoothHci(int slot)
   : deathRecipient(std::make_shared<BluetoothDeathRecipient>(this))
